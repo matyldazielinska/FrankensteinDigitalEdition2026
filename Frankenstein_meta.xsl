@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    xmlns:tei="http://www.tei-c.org/ns/1.0"
+    exclude-result-prefixes="xs tei"
+    version="2.0">
+    
+    <!-- <xsl:output method="xml" omit-xml-declaration="yes" indent="yes" /> -->
+
+    
+    <xsl:template match="tei:TEI">
+                     <div class="row">
+                         <div class="col">
+                             <h4>About the manuscript page:</h4>
+                             <xsl:value-of select="//tei:sourceDesc"/>
+                             <xsl:value-of select="//tei:licence"/> 
+                         </div>
+                         <div class="col">
+                         <h4>Modifications on this page:</h4>
+                            <ul> 
+                                <li>Total number of modifications: 
+                                    <xsl:value-of select="count(//tei:del|//tei:add)" /> 
+                                </li>
+                                <li>Number of additions: 
+                                    <xsl:value-of select="count(//tei:add)"/>
+                                </li>
+                                <li>Number of deletions: 
+                                    <xsl:value-of select="count(//tei:del)"/>
+                                </li>
+                                
+                                <li>Corrections by Mary Shelley:
+                                    <xsl:value-of select="count(//tei:add[@hand='#MWS']) + count(//tei:del[@hand='#MWS'])"/>
+                                </li>
+
+                                <li>Corrections by Percy Shelley:
+                                    <xsl:value-of select="count(//tei:add[@hand='#PBS']) + count(//tei:del[@hand='#PBS'])"/>
+                                </li>
+                            </ul>
+                        </div>
+                     </div>
+        <hr/>
+    </xsl:template>
+    
+
+</xsl:stylesheet>
